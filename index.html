@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticky &amp; David | Salon de coiffure à Baie-Mahault</title>
+    <meta name="description" content="Ticky &amp; David, Votre salon de coiffure à Baie-Mahault. Coupes femmes, Coupes hommes, Coloration à Baie-Mahault, Guadeloupe.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #F6A8A1;
+            --secondary: #4A4A4A;
+            --accent: #FFFFFF;
+            --dark: #1A1418;
+            --text: #3D3035;
+            --cream: #FFF8F5;
+            --white: #FFFFFF;
+            --card-bg: #F6A8A111;
+            --card-border: #F6A8A133;
+            --font-display: 'Crimson Pro', Georgia, serif;
+            --font-body: 'Work Sans', system-ui, sans-serif;
+            --transition: 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+        body { font-family:var(--font-body); color:var(--text); background:var(--cream); overflow-x:hidden; line-height:1.7; }
+        img { max-width:100%; display:block; }
+        a { text-decoration:none; color:inherit; }
+        .container { width:min(90%,1200px); margin:0 auto; }
+        .reveal { opacity:0; transform:translateY(40px); transition:opacity 0.8s ease, transform 0.8s ease; }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+        .reveal-delay-1 { transition-delay:.15s; }
+        .reveal-delay-2 { transition-delay:.3s; }
+        .reveal-delay-3 { transition-delay:.45s; }
+        .reveal-delay-4 { transition-delay:.6s; }
+
+        /* NAV */
+        .nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:1.2rem 0; transition:var(--transition); background:transparent; }
+        .nav.scrolled { background:rgba(26,20,24,0.95); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); padding:0.8rem 0; box-shadow:0 4px 30px rgba(0,0,0,0.15); }
+        .nav-inner { display:flex; align-items:center; justify-content:space-between; width:min(90%,1200px); margin:0 auto; }
+        .nav-logo { font-family:var(--font-display); font-size:1.4rem; font-weight:600; color:#fff; letter-spacing:0.02em; }
+        .nav-logo span { color:var(--primary); }
+        .nav-links { display:flex; gap:2rem; list-style:none; align-items:center; }
+        .nav-links a { color:rgba(255,255,255,0.8); font-size:0.82rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; transition:color var(--transition); position:relative; }
+        .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:var(--primary); transition:width var(--transition); }
+        .nav-links a:hover { color:#fff; }
+        .nav-links a:hover::after { width:100%; }
+        .nav-cta { background:var(--secondary); color:#fff!important; padding:0.6rem 1.4rem; border-radius:100px; font-weight:600; }
+        .nav-cta:hover { opacity:0.9; transform:translateY(-2px); }
+        .nav-cta::after { display:none!important; }
+        .nav-toggle { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:5px; }
+        .nav-toggle span { width:24px; height:2px; background:#fff; transition:var(--transition); }
+
+        /* HERO */
+        .hero { position:relative; min-height:100vh; display:flex; align-items:center; overflow:hidden; background:var(--dark); }
+        .hero-bg { position:absolute; inset:0; z-index:1; background: linear-gradient(135deg, #1A1418, #F6A8A144); }
+        .hero-bg img { width:100%; height:100%; object-fit:cover; opacity:0.4; filter:brightness(0.7); }
+        .hero-overlay { position:absolute; inset:0; z-index:2; background:linear-gradient(135deg,rgba(26,20,24,0.85) 0%,rgba(26,20,24,0.4) 50%,rgba(26,20,24,0.7) 100%); }
+        .hero-content { position:relative; z-index:3; width:min(90%,1200px); margin:0 auto; padding-top:6rem; }
+        .hero-badge { display:inline-flex; align-items:center; gap:0.5rem; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); padding:0.5rem 1.2rem; border-radius:100px; color:var(--primary); font-size:0.78rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:2rem; backdrop-filter:blur(10px); }
+        .hero-badge .star { color:#F7DC6F; }
+        .hero-title { font-family:var(--font-display); font-size:clamp(2.8rem,7vw,5.5rem); font-weight:700; color:#fff; line-height:1.08; margin-bottom:1.5rem; max-width:700px; }
+        .hero-title em { font-style:italic; color:var(--primary); font-weight:400; }
+        .hero-subtitle { font-size:1.1rem; color:rgba(255,255,255,0.7); max-width:500px; margin-bottom:2.5rem; font-weight:300; line-height:1.8; }
+        .hero-actions { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; }
+        .btn-primary { display:inline-flex; align-items:center; gap:0.6rem; background:var(--secondary); color:#fff; padding:1rem 2.2rem; border-radius:100px; font-family:var(--font-body); font-size:0.95rem; font-weight:600; letter-spacing:0.04em; border:none; cursor:pointer; transition:all var(--transition); }
+        .btn-primary:hover { opacity:0.9; transform:translateY(-3px); box-shadow:0 12px 35px rgba(0,0,0,0.3); }
+        .btn-secondary { color:rgba(255,255,255,0.8); padding:1rem 1.5rem; font-size:0.9rem; font-weight:500; }
+        .hero-stats { display:flex; gap:2.5rem; margin-top:3rem; }
+        .hero-stat-number { font-family:var(--font-display); font-size:2.5rem; font-weight:700; color:var(--primary); line-height:1; }
+        .hero-stat-label { font-size:0.75rem; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:0.1em; margin-top:0.3rem; }
+
+        /* SECTIONS */
+        .section { padding:5rem 0; }
+        .section-tag { font-size:0.75rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--secondary); margin-bottom:0.8rem; display:flex; align-items:center; gap:0.8rem; }
+        .section-tag::before { content:''; width:30px; height:2px; background:var(--secondary); }
+        .section-title { font-family:var(--font-display); font-size:clamp(1.8rem,4vw,3rem); font-weight:600; line-height:1.15; color:var(--dark); margin-bottom:1rem; }
+        .section-title em { font-style:italic; color:var(--secondary); }
+
+        /* SERVICES */
+        .services { background:var(--white); padding:5rem 0; }
+        .services .section-title { color: var(--dark); }
+        .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.5rem; margin-top:2rem; }
+        .service-card { background:var(--card-bg); border-radius:12px; padding:2rem 1.5rem; transition:all var(--transition); border:1px solid var(--card-border); position:relative; overflow:hidden; }
+        .service-card::before { content:''; position:absolute; top:0; left:0; width:100%; height:3px; background:linear-gradient(90deg,var(--primary),var(--secondary)); transform:scaleX(0); transform-origin:left; transition:transform var(--transition); }
+        .service-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,0,0,0.08); }
+        .service-card:hover::before { transform:scaleX(1); }
+        .service-icon { width:50px; height:50px; background:linear-gradient(135deg,#F6A8A133,#F6A8A166); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:1.2rem; }
+        .service-name { font-family:var(--font-display); font-size:1.15rem; font-weight:600; margin-bottom:0.5rem; }
+        .service-desc { font-size:0.85rem; opacity:0.7; line-height:1.6; }
+
+        /* GALLERY */
+        .gallery { background:var(--dark); padding:5rem 0; }
+        .gallery .section-tag { color:var(--primary); }
+        .gallery .section-tag::before { background:var(--primary); }
+        .gallery .section-title { color:#fff; }
+        .gallery .section-title em { color:var(--primary); }
+        .gallery-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem; margin-top:2rem; }
+        .gallery-item { border-radius:12px; overflow:hidden; aspect-ratio:4/3; cursor:pointer; }
+        .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform 0.6s ease; }
+        .gallery-item:hover img { transform:scale(1.08); }
+
+        /* ABOUT */
+        .about { background:var(--cream); padding:5rem 0; }
+        .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+        .about-image { border-radius:20px; overflow:hidden; aspect-ratio:4/5; }
+        .about-image img, .about-image > div { width:100%; height:100%; object-fit:cover; }
+        .about-text { font-size:1rem; line-height:1.85; margin-bottom:2rem; opacity:0.85; }
+        .about-features { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:2rem; }
+        .about-feature { display:flex; align-items:center; gap:0.7rem; font-size:0.88rem; font-weight:500; }
+        .about-feature-dot { width:8px; height:8px; background:var(--secondary); border-radius:50%; flex-shrink:0; }
+
+        /* TESTIMONIALS */
+        .testimonials { background:var(--white); padding:5rem 0; }
+        .testimonials-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; margin-top:2rem; }
+        .testimonial-card { background:var(--card-bg); border-radius:20px; padding:2rem; border:1px solid var(--card-border); transition:all var(--transition); }
+        .testimonial-card:hover { transform:translateY(-4px); box-shadow:0 15px 40px rgba(0,0,0,0.06); }
+        .testimonial-quote { font-size:2.5rem; font-family:var(--font-display); color:var(--primary); line-height:1; margin-bottom:0.8rem; }
+        .testimonial-text { font-size:0.9rem; line-height:1.7; margin-bottom:1.2rem; font-style:italic; opacity:0.85; }
+        .testimonial-author { display:flex; align-items:center; gap:0.8rem; }
+        .testimonial-avatar { width:40px; height:40px; background:linear-gradient(135deg,var(--primary),var(--secondary)); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:600; font-size:0.8rem; }
+        .testimonial-name { font-weight:600; font-size:0.85rem; }
+        .testimonial-stars { color:#F7DC6F; font-size:0.75rem; letter-spacing:2px; }
+
+        /* HOURS */
+        .hours-section { background:var(--dark); padding:4rem 0; }
+        .hours-section .section-tag { color:var(--primary); }
+        .hours-section .section-tag::before { background:var(--primary); }
+        .hours-section .section-title { color:#fff; }
+        .hours-section .section-title em { color:var(--primary); }
+        .hours-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:0.6rem; margin-top:2rem; }
+        .hour-card { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); border-radius:12px; padding:1.2rem 0.8rem; text-align:center; transition:all var(--transition); }
+        .hour-card:hover { background:rgba(255,255,255,0.08); }
+        .hour-card.closed { opacity:0.35; }
+        .hour-day { font-family:var(--font-display); font-size:0.85rem; font-weight:600; color:#fff; margin-bottom:0.6rem; }
+        .hour-time { font-size:0.78rem; color:var(--primary); font-weight:500; }
+        .hour-card.closed .hour-time { color:rgba(255,255,255,0.3); }
+
+        /* CTA BANNER */
+        .cta-banner { background:linear-gradient(135deg,var(--secondary),var(--primary)); padding:4rem 0; text-align:center; position:relative; overflow:hidden; }
+        .cta-banner-title { font-family:var(--font-display); font-size:clamp(1.6rem,3.5vw,2.5rem); color:#fff; font-weight:600; margin-bottom:1rem; }
+        .cta-banner-sub { color:rgba(255,255,255,0.85); font-size:1rem; margin-bottom:2rem; }
+        .btn-white { display:inline-flex; align-items:center; gap:0.6rem; background:#fff; color:var(--secondary); padding:1rem 2.5rem; border-radius:100px; font-weight:600; font-size:0.95rem; transition:all var(--transition); }
+        .btn-white:hover { transform:translateY(-3px); box-shadow:0 12px 35px rgba(0,0,0,0.2); }
+
+        /* CONTACT */
+        .contact { background:var(--cream); padding:5rem 0; }
+        .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; }
+        .contact-item { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.5rem; }
+        .contact-icon { width:44px; height:44px; background:#F6A8A122; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+        .contact-label { font-size:0.75rem; opacity:0.5; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.2rem; }
+        .contact-value { font-size:0.95rem; font-weight:500; }
+        .contact-map { border-radius:20px; overflow:hidden; min-height:380px; background:var(--dark); }
+        .contact-map iframe { width:100%; height:100%; min-height:380px; border:0; }
+
+        /* FOOTER */
+        .footer { background:var(--dark); padding:3rem 0 2rem; }
+        .footer-top { display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:2rem; border-bottom:1px solid rgba(255,255,255,0.06); margin-bottom:2rem; }
+        .footer-brand { font-family:var(--font-display); font-size:1.5rem; font-weight:700; color:#fff; }
+        .footer-brand span { color:var(--primary); }
+        .footer-tagline { color:rgba(255,255,255,0.35); font-size:0.82rem; margin-top:0.4rem; }
+        .footer-cta { display:inline-flex; align-items:center; gap:0.5rem; background:var(--secondary); color:#fff; padding:0.8rem 1.8rem; border-radius:100px; font-weight:600; font-size:0.85rem; transition:all var(--transition); }
+        .footer-cta:hover { opacity:0.9; }
+        .footer-bottom { display:flex; justify-content:space-between; align-items:center; }
+        .footer-copy { color:rgba(255,255,255,0.25); font-size:0.78rem; }
+        .footer-powered { color:rgba(255,255,255,0.25); font-size:0.75rem; }
+        .footer-powered a { color:var(--primary); font-weight:500; }
+
+        @media (max-width:968px) {
+            .about-grid { grid-template-columns:1fr; gap:2rem; }
+            .about-image { max-height:400px; }
+            .contact-grid { grid-template-columns:1fr; }
+            .hours-grid { grid-template-columns:repeat(4,1fr); }
+        }
+        @media (max-width:768px) {
+            .nav-links { display:none; }
+            .nav-toggle { display:flex; }
+            .nav-links.open { display:flex; flex-direction:column; position:absolute; top:100%; left:0; right:0; background:rgba(26,20,24,0.97); padding:2rem; gap:1.5rem; }
+            .services-grid { grid-template-columns:1fr; }
+            .gallery-grid { grid-template-columns:1fr; }
+            .hours-grid { grid-template-columns:repeat(2,1fr); }
+            .testimonials-grid { grid-template-columns:1fr; }
+            .about-features { grid-template-columns:1fr; }
+            .footer-top { flex-direction:column; gap:1.5rem; }
+            .footer-bottom { flex-direction:column; gap:0.8rem; text-align:center; }
+            .hero-stats { flex-direction:row; gap:1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">Ticky <span>&amp; David</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#services">Services</a></li>
+                
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#avis">Avis</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="nav-cta">Prendre RDV</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle" onclick="document.getElementById('navLinks').classList.toggle('open')">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge reveal"><span class="star">★★★★½</span> 4.7 — 38 avis Google</div>
+            <h1 class="hero-title reveal reveal-delay-1">Ticky &amp; David</h1>
+            <p class="hero-subtitle reveal reveal-delay-2">Votre salon de coiffure à Baie-Mahault. Des soins d'exception à Baie-Mahault, Guadeloupe.</p>
+            <div class="hero-actions reveal reveal-delay-3">
+                <a href="#contact" class="btn-primary">Prendre RDV →</a>
+                <a href="#services" class="btn-secondary">Découvrir nos soins →</a>
+            </div>
+            <div class="hero-stats reveal reveal-delay-4">
+                <div class="hero-stat"><div class="hero-stat-number">4.7</div><div class="hero-stat-label">Note Google</div></div>
+                <div class="hero-stat"><div class="hero-stat-number">38</div><div class="hero-stat-label">Avis clients</div></div>
+                <div class="hero-stat"><div class="hero-stat-number">5+</div><div class="hero-stat-label">Soins experts</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section services" id="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Nos expertises</div>
+                <h2 class="section-title">Des soins pensés pour <em>votre beauté</em></h2>
+            </div>
+            <div class="services-grid"><div class="service-card reveal">
+    <div class="service-icon">💇‍♀️</div>
+    <h3 class="service-name">Coupes femmes</h3>
+    <p class="service-desc">Des coupes féminines qui mettent en valeur votre beauté et votre personnalité.</p>
+</div>
+<div class="service-card reveal reveal-delay-1">
+    <div class="service-icon">✂️</div>
+    <h3 class="service-name">Coupes hommes</h3>
+    <p class="service-desc">Des coupes masculines de caractère, du classique au plus audacieux.</p>
+</div>
+<div class="service-card reveal reveal-delay-2">
+    <div class="service-icon">🎨</div>
+    <h3 class="service-name">Coloration</h3>
+    <p class="service-desc">Des colorations professionnelles qui subliment votre chevelure avec des teintes vibrantes et durables.</p>
+</div>
+<div class="service-card reveal reveal-delay-3">
+    <div class="service-icon">💈</div>
+    <h3 class="service-name">Brushing</h3>
+    <p class="service-desc">Un brushing professionnel pour un volume maîtrisé et une coiffure éclatante.</p>
+</div>
+<div class="service-card reveal reveal-delay-4">
+    <div class="service-icon">🧴</div>
+    <h3 class="service-name">Soins capillaires</h3>
+    <p class="service-desc">Des soins profonds pour nourrir, réparer et sublimer la beauté naturelle de vos cheveux.</p>
+</div>
+</div>
+        </div>
+    </section>
+
+    
+
+    <section class="section about" id="apropos">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image reveal"><div style="width:100%;height:100%;background:linear-gradient(135deg,#F6A8A144,#4A4A4A44);display:flex;align-items:center;justify-content:center;font-size:4rem;">✨</div></div>
+                <div class="about-content">
+                    <div class="section-header reveal">
+                        <div class="section-tag">Notre histoire</div>
+                        <h2 class="section-title">Un espace dédié à <em>votre bien-être</em></h2>
+                    </div>
+                    <p class="about-text reveal reveal-delay-1">Ticky &amp; David vous accueille dans un cadre convivial et chaleureux pour des coiffures tendance et des soins capillaires de qualité.</p>
+                    <div class="about-features reveal reveal-delay-2"><div class="about-feature"><div class="about-feature-dot"></div><span>Coupes tendance</span></div>
+<div class="about-feature"><div class="about-feature-dot"></div><span>Produits premium</span></div>
+<div class="about-feature"><div class="about-feature-dot"></div><span>Barbiers experts</span></div>
+<div class="about-feature"><div class="about-feature-dot"></div><span>Ambiance unique</span></div>
+</div>
+                    <a href="#contact" class="btn-primary reveal reveal-delay-3">Prendre RDV →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section testimonials" id="avis">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Avis clients</div>
+                <h2 class="section-title">Ce que disent nos <em>clients</em></h2>
+            </div>
+            <div class="testimonials-grid"><div class="testimonial-card reveal">
+    <div class="testimonial-quote">&ldquo;</div>
+    <p class="testimonial-text">Un accueil chaleureux et des soins de qualité exceptionnelle. Je suis ressortie rayonnante !</p>
+    <div class="testimonial-author">
+        <div class="testimonial-avatar">MC</div>
+        <div>
+            <div class="testimonial-name">Marie C.</div>
+            <div class="testimonial-stars">★★★★★</div>
+        </div>
+    </div>
+</div>
+<div class="testimonial-card reveal reveal-delay-1">
+    <div class="testimonial-quote">&ldquo;</div>
+    <p class="testimonial-text">Toujours satisfait de ma coupe. L&#x27;équipe est sympa et comprend exactement ce que je veux.</p>
+    <div class="testimonial-author">
+        <div class="testimonial-avatar">ML</div>
+        <div>
+            <div class="testimonial-name">Marcus L.</div>
+            <div class="testimonial-stars">★★★★★</div>
+        </div>
+    </div>
+</div>
+<div class="testimonial-card reveal reveal-delay-2">
+    <div class="testimonial-quote">&ldquo;</div>
+    <p class="testimonial-text">Le meilleur barbershop de la zone ! Style, propreté et ambiance au rendez-vous.</p>
+    <div class="testimonial-author">
+        <div class="testimonial-avatar">JP</div>
+        <div>
+            <div class="testimonial-name">Jérôme P.</div>
+            <div class="testimonial-stars">★★★★★</div>
+        </div>
+    </div>
+</div>
+</div>
+        </div>
+    </section>
+
+    <section class="hours-section" id="horaires">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Horaires</div>
+                <h2 class="section-title">Nos horaires <em>d'ouverture</em></h2>
+            </div>
+            <div class="hours-grid reveal"><div class="hour-card">
+    <div class="hour-day">Lundi</div>
+    <div class="hour-time">09h — 18h</div>
+</div>
+<div class="hour-card">
+    <div class="hour-day">Mardi</div>
+    <div class="hour-time">09h — 18h</div>
+</div>
+<div class="hour-card">
+    <div class="hour-day">Mercredi</div>
+    <div class="hour-time">09h — 18h</div>
+</div>
+<div class="hour-card">
+    <div class="hour-day">Jeudi</div>
+    <div class="hour-time">09h — 18h</div>
+</div>
+<div class="hour-card">
+    <div class="hour-day">Vendredi</div>
+    <div class="hour-time">09h — 18h</div>
+</div>
+<div class="hour-card">
+    <div class="hour-day">Samedi</div>
+    <div class="hour-time">09h — 18h</div>
+</div>
+<div class="hour-card closed">
+    <div class="hour-day">Dimanche</div>
+    <div class="hour-time">Fermé</div>
+</div>
+</div>
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <div class="container">
+            <h2 class="cta-banner-title reveal">Prêt(e) à révéler votre beauté ?</h2>
+            <p class="cta-banner-sub reveal reveal-delay-1">Prenez rendez-vous dès maintenant.</p>
+            <a href="#contact" class="btn-white reveal reveal-delay-2">Prendre RDV →</a>
+        </div>
+    </section>
+
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Contact</div>
+                <h2 class="section-title">Venez nous <em>rendre visite</em></h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item reveal"><div class="contact-icon">📍</div><div><div class="contact-label">Adresse</div><div class="contact-value">Les Galeries d&#x27;Ibis, 97122 Moudong-Sud, Baie-Mahault 97122, Guadeloupe</div></div></div>
+                    <div class="contact-item reveal reveal-delay-1"><div class="contact-icon">⭐</div><div><div class="contact-label">Avis Google</div><div class="contact-value">4.7 / 5 — 38 avis</div></div></div>
+                    <div class="contact-item reveal reveal-delay-2"><div class="contact-icon">📂</div><div><div class="contact-label">Catégorie</div><div class="contact-value">Salon de coiffure</div></div></div>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Ticky%20%26%20David" target="_blank" class="btn-primary reveal reveal-delay-3" style="margin-top:1rem;">Itinéraire Google Maps →</a>
+                </div>
+                <div class="contact-map reveal"><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3000!2d-61.5961918!3d16.2410304!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z!5e0!3m2!1sfr!2sgp!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div>
+                    <div class="footer-brand">Ticky <span>&amp; David</span></div>
+                    <p class="footer-tagline">Votre salon de coiffure à Baie-Mahault</p>
+                </div>
+                <a href="#contact" class="footer-cta">Prendre RDV →</a>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-copy">© 2026 Ticky &amp; David. Tous droits réservés.</div>
+                <div class="footer-powered">Site créé par <a href="#">InstaFlow</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const reveals=document.querySelectorAll('.reveal');
+        const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')});},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+        reveals.forEach(el=>obs.observe(el));
+        const nav=document.getElementById('nav');
+        window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>80);});
+        document.querySelectorAll('.nav-links a').forEach(l=>l.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+    </script>
+</body>
+</html>
